@@ -1,0 +1,19 @@
+{
+  "runId": "20261203T135016224Z-e397495f",
+  "spec": "reference-data.cy.js",
+  "scenario": "REF-001",
+  "endpoint": "/referencedata/",
+  "method": "GET",
+  "authentication": "header",
+  "parameters": {},
+  "performanceApplies": true,
+  "thresholdMs": 1000,
+  "httpStatus": 200,
+  "contentType": "application/json",
+  "durationMs": 378,
+  "performanceOutcome": "Passed",
+  "poiCount": null,
+  "referenceCollectionCount": 13,
+  "transportOutcome": "Response received",
+  "errorClassification": null
+}

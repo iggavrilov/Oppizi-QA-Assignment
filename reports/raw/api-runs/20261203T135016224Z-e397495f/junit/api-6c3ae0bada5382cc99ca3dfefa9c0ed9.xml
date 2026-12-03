@@ -1,0 +1,15 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<testsuites name="Mocha Tests" time="1.235" tests="4" failures="0">
+  <testsuite name="Root Suite" timestamp="2026-12-03T13:51:08" tests="0" file="cypress\e2e\api\data-consistency.cy.js" time="0.000" failures="0">
+  </testsuite>
+  <testsuite name="Open Charge Map cross-endpoint consistency [V-API-REF-006]" timestamp="2026-12-03T13:51:08" tests="4" time="1.232" failures="0">
+    <testcase name="Open Charge Map cross-endpoint consistency [V-API-REF-006] CONS-001 resolves country references" time="1.040" classname="CONS-001 resolves country references">
+    </testcase>
+    <testcase name="Open Charge Map cross-endpoint consistency [V-API-REF-006] CONS-002 resolves operator and provider references" time="0.032" classname="CONS-002 resolves operator and provider references">
+    </testcase>
+    <testcase name="Open Charge Map cross-endpoint consistency [V-API-REF-006] CONS-003 resolves usage and POI status references" time="0.030" classname="CONS-003 resolves usage and POI status references">
+    </testcase>
+    <testcase name="Open Charge Map cross-endpoint consistency [V-API-REF-006] CONS-004 resolves connection type and connection status references" time="0.037" classname="CONS-004 resolves connection type and connection status references">
+    </testcase>
+  </testsuite>
+</testsuites>

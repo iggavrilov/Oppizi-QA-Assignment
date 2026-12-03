@@ -1,0 +1,18 @@
+{
+  "runId": "20261203T135016224Z-e397495f",
+  "id": "CONS-001",
+  "counts": [
+    {
+      "path": "AddressInfo.CountryID",
+      "collection": "Countries",
+      "checked": 10,
+      "matched": 10,
+      "unknown": 0,
+      "null": 0,
+      "missing": 0,
+      "unexpectedType": 0,
+      "unchecked": 0,
+      "coverage": "Established"
+    }
+  ]
+}

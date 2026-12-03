@@ -1,0 +1,26 @@
+{
+  "runId": "20261203T135016224Z-e397495f",
+  "spec": "poi.cy.js",
+  "scenario": "POI-005",
+  "endpoint": "/poi/",
+  "method": "GET",
+  "authentication": "header",
+  "parameters": {
+    "latitude": 0,
+    "longitude": -140,
+    "distance": 10,
+    "maxresults": 5,
+    "distanceunit": "KM",
+    "output": "json"
+  },
+  "performanceApplies": true,
+  "thresholdMs": 1000,
+  "httpStatus": 200,
+  "contentType": "application/json",
+  "durationMs": 218,
+  "performanceOutcome": "Passed",
+  "poiCount": 0,
+  "referenceCollectionCount": null,
+  "transportOutcome": "Response received",
+  "errorClassification": null
+}

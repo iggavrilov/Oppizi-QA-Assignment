@@ -1,0 +1,98 @@
+{
+  "runId": "20261203T135016224Z-e397495f",
+  "completed": true,
+  "exitCode": 0,
+  "endedAt": "2026-12-03T13:51:10.790Z",
+  "specs": [
+    {
+      "name": "poi.cy.js",
+      "tests": [
+        {
+          "id": "POI-001",
+          "state": "passed",
+          "durationMs": 749
+        },
+        {
+          "id": "POI-002",
+          "state": "passed",
+          "durationMs": 404
+        },
+        {
+          "id": "POI-003",
+          "state": "passed",
+          "durationMs": 393
+        },
+        {
+          "id": "POI-004",
+          "state": "passed",
+          "durationMs": 433
+        },
+        {
+          "id": "POI-005",
+          "state": "passed",
+          "durationMs": 321
+        },
+        {
+          "id": "POI-006",
+          "state": "passed",
+          "durationMs": 121
+        },
+        {
+          "id": "POI-007",
+          "state": "passed",
+          "durationMs": 139
+        }
+      ]
+    },
+    {
+      "name": "reference-data.cy.js",
+      "tests": [
+        {
+          "id": "REF-001",
+          "state": "passed",
+          "durationMs": 798
+        },
+        {
+          "id": "REF-002",
+          "state": "passed",
+          "durationMs": 55
+        },
+        {
+          "id": "REF-003",
+          "state": "passed",
+          "durationMs": 39
+        },
+        {
+          "id": "REF-004",
+          "state": "passed",
+          "durationMs": 35
+        }
+      ]
+    },
+    {
+      "name": "data-consistency.cy.js",
+      "tests": [
+        {
+          "id": "CONS-001",
+          "state": "passed",
+          "durationMs": 1062
+        },
+        {
+          "id": "CONS-002",
+          "state": "passed",
+          "durationMs": 47
+        },
+        {
+          "id": "CONS-003",
+          "state": "passed",
+          "durationMs": 44
+        },
+        {
+          "id": "CONS-004",
+          "state": "passed",
+          "durationMs": 54
+        }
+      ]
+    }
+  ]
+}

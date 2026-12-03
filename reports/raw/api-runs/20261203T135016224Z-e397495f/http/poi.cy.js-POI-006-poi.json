@@ -1,0 +1,23 @@
+{
+  "runId": "20261203T135016224Z-e397495f",
+  "spec": "poi.cy.js",
+  "scenario": "POI-006",
+  "endpoint": "/poi/",
+  "method": "GET",
+  "authentication": "none",
+  "parameters": {
+    "maxresults": 1,
+    "countrycode": "GB",
+    "output": "json"
+  },
+  "performanceApplies": false,
+  "thresholdMs": null,
+  "httpStatus": 403,
+  "contentType": "text/plain",
+  "durationMs": 28,
+  "performanceOutcome": null,
+  "poiCount": null,
+  "referenceCollectionCount": null,
+  "transportOutcome": "Response received",
+  "errorClassification": null
+}

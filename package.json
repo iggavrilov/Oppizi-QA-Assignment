@@ -1,0 +1,26 @@
+{
+  "name": "oppizi-qa-assignment",
+  "version": "1.0.0",
+  "private": true,
+  "description": "QA assignment covering system integration, API automation, and manual testing.",
+  "type": "commonjs",
+  "engines": {
+    "node": "^22.0.0 || ^24.0.0 || >=26.0.0"
+  },
+  "scripts": {
+    "api:explore": "node scripts/explore-ocm-api.js",
+    "cy:open": "cypress open --e2e",
+    "test:setup": "cypress run --headless --browser electron --spec cypress/e2e/framework/setup-smoke.cy.js",
+    "test:api": "cypress run --headless --browser electron --spec cypress/e2e/api/**/*.cy.js",
+    "test:api:report": "node scripts/run-api-tests.js",
+    "api:report": "node scripts/generate-api-report.js",
+    "cy:verify": "cypress verify",
+    "test:unit": "node --test tests/*.test.js"
+  },
+  "devDependencies": {
+    "ajv": "8.20.0",
+    "ajv-formats": "3.0.1",
+    "cypress": "16.5.0",
+    "saxes": "6.0.0"
+  }
+}

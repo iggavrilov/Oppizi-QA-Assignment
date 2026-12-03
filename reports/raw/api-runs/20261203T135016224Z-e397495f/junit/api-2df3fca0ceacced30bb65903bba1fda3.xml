@@ -1,0 +1,15 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<testsuites name="Mocha Tests" time="0.950" tests="4" failures="0">
+  <testsuite name="Root Suite" timestamp="2026-12-03T13:51:02" tests="0" file="cypress\e2e\api\reference-data.cy.js" time="0.000" failures="0">
+  </testsuite>
+  <testsuite name="GET /referencedata/" timestamp="2026-12-03T13:51:02" tests="4" time="0.946" failures="0">
+    <testcase name="GET /referencedata/ REF-001 returns HTTP 200 with JSON [V-API-REF-001]" time="0.776" classname="REF-001 returns HTTP 200 with JSON [V-API-REF-001]">
+    </testcase>
+    <testcase name="GET /referencedata/ REF-002 responds in strictly less than 1000 ms [V-API-REF-002]" time="0.038" classname="REF-002 responds in strictly less than 1000 ms [V-API-REF-002]">
+    </testcase>
+    <testcase name="GET /referencedata/ REF-003 conforms to the reference data schema [V-API-REF-003]" time="0.024" classname="REF-003 conforms to the reference data schema [V-API-REF-003]">
+    </testcase>
+    <testcase name="GET /referencedata/ REF-004–REF-008 validate lookup integrity [V-API-REF-004, V-API-REF-005]" time="0.020" classname="REF-004–REF-008 validate lookup integrity [V-API-REF-004, V-API-REF-005]">
+    </testcase>
+  </testsuite>
+</testsuites>

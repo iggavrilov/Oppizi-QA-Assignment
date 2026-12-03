@@ -1,0 +1,19 @@
+{
+  "runId": "20261203T135016224Z-e397495f",
+  "spec": "data-consistency.cy.js",
+  "scenario": "CONS-001",
+  "endpoint": "/referencedata/",
+  "method": "GET",
+  "authentication": "header",
+  "parameters": {},
+  "performanceApplies": false,
+  "thresholdMs": null,
+  "httpStatus": 200,
+  "contentType": "application/json",
+  "durationMs": 313,
+  "performanceOutcome": null,
+  "poiCount": null,
+  "referenceCollectionCount": 13,
+  "transportOutcome": "Response received",
+  "errorClassification": null
+}

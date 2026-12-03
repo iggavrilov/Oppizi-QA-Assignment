@@ -1,0 +1,25 @@
+{
+  "runId": "20261203T135016224Z-e397495f",
+  "spec": "data-consistency.cy.js",
+  "scenario": "CONS-001",
+  "endpoint": "/poi/",
+  "method": "GET",
+  "authentication": "header",
+  "parameters": {
+    "maxresults": 10,
+    "compact": false,
+    "verbose": true,
+    "countrycode": "GB",
+    "output": "json"
+  },
+  "performanceApplies": false,
+  "thresholdMs": null,
+  "httpStatus": 200,
+  "contentType": "application/json",
+  "durationMs": 263,
+  "performanceOutcome": null,
+  "poiCount": 10,
+  "referenceCollectionCount": null,
+  "transportOutcome": "Response received",
+  "errorClassification": null
+}

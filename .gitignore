@@ -1,0 +1,68 @@
+# Dependencies
+node_modules/
+
+# Environment and API credentials
+.env
+.env.*
+!.env.example
+cypress.env.json
+credentials/
+secrets/
+*credentials*.json
+*credentials*.local
+*secrets*.json
+*.pem
+*.key
+
+# Cypress artifacts
+/cypress/screenshots/
+/cypress/videos/
+/cypress/downloads/
+# Allow only the reviewed files from the final live run.
+/reports/raw/*
+!/reports/raw/api-runs/
+/reports/raw/api-runs/*
+!/reports/raw/api-runs/20261203T135016224Z-e397495f/
+/reports/raw/api-runs/20261203T135016224Z-e397495f/**
+!/reports/raw/api-runs/20261203T135016224Z-e397495f/http/
+!/reports/raw/api-runs/20261203T135016224Z-e397495f/junit/
+!/reports/raw/api-runs/20261203T135016224Z-e397495f/relationships/
+!/reports/raw/api-runs/20261203T135016224Z-e397495f/http/data-consistency.cy.js-CONS-001-poi.json
+!/reports/raw/api-runs/20261203T135016224Z-e397495f/http/data-consistency.cy.js-CONS-001-referencedata.json
+!/reports/raw/api-runs/20261203T135016224Z-e397495f/http/poi.cy.js-POI-001-poi.json
+!/reports/raw/api-runs/20261203T135016224Z-e397495f/http/poi.cy.js-POI-002-poi.json
+!/reports/raw/api-runs/20261203T135016224Z-e397495f/http/poi.cy.js-POI-003-poi.json
+!/reports/raw/api-runs/20261203T135016224Z-e397495f/http/poi.cy.js-POI-004-poi.json
+!/reports/raw/api-runs/20261203T135016224Z-e397495f/http/poi.cy.js-POI-005-poi.json
+!/reports/raw/api-runs/20261203T135016224Z-e397495f/http/poi.cy.js-POI-006-poi.json
+!/reports/raw/api-runs/20261203T135016224Z-e397495f/http/poi.cy.js-POI-007-poi.json
+!/reports/raw/api-runs/20261203T135016224Z-e397495f/http/reference-data.cy.js-REF-001-referencedata.json
+!/reports/raw/api-runs/20261203T135016224Z-e397495f/junit/api-1a4bc1e2f3e2e094de1857e045205692.xml
+!/reports/raw/api-runs/20261203T135016224Z-e397495f/junit/api-2df3fca0ceacced30bb65903bba1fda3.xml
+!/reports/raw/api-runs/20261203T135016224Z-e397495f/junit/api-6c3ae0bada5382cc99ca3dfefa9c0ed9.xml
+!/reports/raw/api-runs/20261203T135016224Z-e397495f/relationships/CONS-001.json
+!/reports/raw/api-runs/20261203T135016224Z-e397495f/relationships/CONS-002.json
+!/reports/raw/api-runs/20261203T135016224Z-e397495f/relationships/CONS-003.json
+!/reports/raw/api-runs/20261203T135016224Z-e397495f/relationships/CONS-004.json
+!/reports/raw/api-runs/20261203T135016224Z-e397495f/report.md
+!/reports/raw/api-runs/20261203T135016224Z-e397495f/run.json
+!/reports/raw/api-runs/20261203T135016224Z-e397495f/summary.json
+
+# Local confidential documents
+confidential/
+private/
+*.confidential.*
+*.pdf
+
+# Temporary files
+tmp/
+temp/
+.cache/
+.npm/
+.cypress-cache/
+*.tmp
+*.log
+*.swp
+*~
+.DS_Store
+Thumbs.db

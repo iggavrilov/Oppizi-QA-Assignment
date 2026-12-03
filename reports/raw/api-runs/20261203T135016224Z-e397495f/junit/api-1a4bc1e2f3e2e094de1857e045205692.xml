@@ -1,0 +1,21 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<testsuites name="Mocha Tests" time="2.599" tests="7" failures="0">
+  <testsuite name="Root Suite" timestamp="2026-12-03T13:50:54" tests="0" file="cypress\e2e\api\poi.cy.js" time="0.000" failures="0">
+  </testsuite>
+  <testsuite name="GET /poi/" timestamp="2026-12-03T13:50:54" tests="7" time="2.595" failures="0">
+    <testcase name="GET /poi/ POI-001 returns valid, unique GB locations [API-POI-006]" time="0.727" classname="POI-001 returns valid, unique GB locations [API-POI-006]">
+    </testcase>
+    <testcase name="GET /poi/ POI-002 returns GB locations within 10 km of London [API-POI-006, API-POI-007]" time="0.388" classname="POI-002 returns GB locations within 10 km of London [API-POI-006, API-POI-007]">
+    </testcase>
+    <testcase name="GET /poi/ POI-003 returns a non-empty result limited to one record [API-POI-008]" time="0.379" classname="POI-003 returns a non-empty result limited to one record [API-POI-008]">
+    </testcase>
+    <testcase name="GET /poi/ POI-004 returns MD locations within the requested count [API-POI-006]" time="0.418" classname="POI-004 returns MD locations within the requested count [API-POI-006]">
+    </testcase>
+    <testcase name="GET /poi/ POI-005 accepts an empty remote result and validates any returned locations [API-POI-007]" time="0.307" classname="POI-005 accepts an empty remote result and validates any returned locations [API-POI-007]">
+    </testcase>
+    <testcase name="GET /poi/ POI-006 rejects a missing key [API-DEL-005]" time="0.105" classname="POI-006 rejects a missing key [API-DEL-005]">
+    </testcase>
+    <testcase name="GET /poi/ POI-007 rejects an invalid synthetic key [API-DEL-005]" time="0.124" classname="POI-007 rejects an invalid synthetic key [API-DEL-005]">
+    </testcase>
+  </testsuite>
+</testsuites>

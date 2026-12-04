@@ -1,1348 +1,1111 @@
 # Route Reassignment Manual Test Suite
 
-**Execution status for every case: Not Executed.** Use the [completed test data catalogue](test-data-catalogue.md), [case-specific setup index](test-data-requirements.md), [decision table](reassignment-decision-table.md), [state model](route-lock-state-model.md), and [assumptions register](../docs/ASSUMPTIONS_AND_QUESTIONS.md). Screen and service actions below are conceptual.
+All 50 cases are **Not Executed**. Use the [Excel workbook](Oppizi_Manual_Test_Suite.xlsx) for execution tracking. The [test data catalogue](test-data-catalogue.md) provides exact UTC dates and time windows. The [setup index](test-data-requirements.md) links each case to its fixture and variants.
 
-## Execution conventions
+## Before testing
 
-- Each case starts from its own dataset copy. Confirm the route identifier, owner, campaign cutoff, receiver schedule, type and lock state before changing anything. Use M unless a case names a different actor. Sign in only through approved test access.
-- Capture the outcome from a fresh authorized read and compare it with the precondition. Capture approved audit and notification evidence only when required by the case and available. A rejected change leaves the original effective assignment intact. Separate failure or security events remain an open policy question.
-- Record the authoritative test time and offsets on time-sensitive cases. Use prepared state or controlled test time when supported. Set assumption-dependent variants to blocked during execution if the policy or setup cannot be established. Record diagnostic outcomes without treating provisional expectations as confirmed rules.
-- After gathering evidence, restore the fixture through approved reset or provisioning controls and clear test notification sinks where relevant. Preserve evidence in approved storage. A case's cleanup instructions apply in addition to this convention.
+- Use an isolated fixture and an authorized account. A, B and C are the original, receiving and alternate agents in the fixture. R is the candidate route. Use the fixture’s manager unless the case specifies another actor.
+- Confirm the current owner, campaign start, receiver schedule, compared location types and lock state. For time-bound cases, record the authoritative time and offset. Use approved controlled time or prepared state.
+- Verify the result through a fresh authorized read. Use the [audit and email guides](audit-email-evidence-matrix.md) for correlated evidence. Record unavailable evidence separately. Restore the fixture and clear approved test sinks after capture.
+- Use the [decision table](reassignment-decision-table.md), [lock state model](route-lock-state-model.md) and [assumptions](assumptions-and-risks.md) for policy-dependent cases. Treat unconfirmed outcomes as diagnostic.
 
 ### MAN-TC-001
 
-**Successful same-campaign indoor reassignment**
+**Reassign an eligible route within one campaign**
 
-- Related requirements: MAN-BR-001, MAN-BR-002, MAN-BR-003, MAN-BR-004, MAN-BR-005, MAN-BR-006, MAN-DEL-001.
-- Business rules: BR-01, BR-02, BR-03, BR-04, BR-05, BR-06.
-- Category: Functional. Priority: High. Decision rule: DT-01.
-- Test data: [MAN-DATA-001](test-data-requirements.md#man-data-001).
-- Preconditions: Default eligible setup.
-- Assumptions: None specific to this case.
+- **Description / Preconditions:** Route R is unlocked in Campaign Alpha. Agent A owns it. Agent B is available and both location types are indoor.
+- **Test Data:** [MAN-DATA-001](test-data-requirements.md#man-data-001)
+- **Priority:** High
+- **Requirement:** MAN-BR-001, MAN-BR-002, MAN-BR-003, MAN-BR-004, MAN-BR-005, MAN-BR-006, MAN-DEL-001
 
-- Verification procedures: AUD-01, AUD-02, EML-01, EML-02, EML-05. See the [evidence matrix](audit-email-evidence-matrix.md).
+**Steps to Reproduce**
 
-**Steps**
+1. Submit one A-to-B reassignment.
+2. Read the saved owner. Check the audit entry, both email triggers and the route lock.
 
-1. Verify the preconditions and capture the initial assignment.
-2. Submit the reassignment of route R from agent A to agent B within Campaign Alpha. Read the saved assignment and inspect available audit, email, and lock evidence.
+**Expected Result**
 
-**Expected results**
+B owns R. The move has a matching audit entry and a confirmation trigger for each agent. R is locked for 24 hours.
+Evidence: AUD-01, AUD-02, EML-01, EML-02, EML-05.
 
-R is assigned to B. Verify the corresponding audit event, confirmation trigger for both A and B, and active 24-hour lock.
+**Actual Result:**
 
-**Postconditions and cleanup**
-
-Preserve the outcome evidence and reset the fixture following the execution conventions.
-
-**Execution status:** Not Executed
+**Status:** Not Executed
 
 ### MAN-TC-002
 
-**Successful cross-campaign reassignment**
+**Reassign an eligible route across campaigns**
 
-- Related requirements: MAN-BR-001, MAN-BR-002, MAN-BR-003, MAN-BR-004, MAN-BR-005, MAN-BR-006, MAN-DEL-001.
-- Business rules: BR-01, BR-02, BR-03, BR-04, BR-05, BR-06.
-- Category: Functional. Priority: High. Decision rule: DT-01.
-- Test data: [MAN-DATA-002](test-data-requirements.md#man-data-002).
-- Preconditions: Alpha and Beta both start at T+72h. Manager M can act in both. Prepare diagnostic copies with one campaign started and the other future.
-- Assumptions: Q-002, Q-007. See the central register.
+- **Description / Preconditions:** Alpha and Beta start at T+72h. The manager has access to both campaigns.
+- **Test Data:** [MAN-DATA-002](test-data-requirements.md#man-data-002)
+- **Priority:** High
+- **Requirement:** MAN-BR-001, MAN-BR-002, MAN-BR-003, MAN-BR-004, MAN-BR-005, MAN-BR-006, MAN-DEL-001
 
-- Verification procedures: AUD-01, AUD-02, EML-01, EML-02, EML-05. See the [evidence matrix](audit-email-evidence-matrix.md).
+**Steps to Reproduce**
 
-**Steps**
+1. Submit A-to-B reassignment from Alpha to Beta and read the saved owner.
+2. Check the audit entry, both email triggers and the lock.
+3. On separate copies, make Alpha started and Beta future, then reverse the states. Submit once per copy and record the controlling cutoff if available.
 
-1. Verify the preconditions and capture the initial assignment.
-2. Open R in Alpha, select B from Beta using the supported workflow, and submit.
-3. Verify the saved assignment, audit event, confirmation triggers and lock.
-4. On separate diagnostic copies, make Alpha started and Beta future, then reverse the two states. Submit once per copy and record the controlling cutoff if the environment exposes it.
+**Expected Result**
 
-**Expected results**
+The both-future move saves B as owner and produces an audit entry, both confirmation triggers and a lock. For the staggered variants, apply the confirmed campaign cutoff policy. A rejected move leaves A assigned.
+Evidence: AUD-01, AUD-02, EML-01, EML-02, EML-05.
 
-In the both-future control, R is assigned to B across campaigns. The corresponding audit event, both confirmation triggers, and lock are present. For the staggered copies, the expected verdict depends on the controlling campaign policy in Q-002. A move blocked under that policy leaves A assigned.
+**Actual Result:**
 
-**Postconditions and cleanup**
-
-Preserve the outcome evidence and reset the fixture following the execution conventions.
-
-**Execution status:** Not Executed
+**Status:** Not Executed
 
 ### MAN-TC-003
 
-**Matching outdoor route**
+**Reassign a route with matching outdoor types**
 
-- Related requirements: MAN-BR-003, MAN-DEL-001.
-- Business rules: BR-03.
-- Category: Functional. Priority: Medium. Decision rule: DT-01.
-- Test data: [MAN-DATA-003](test-data-requirements.md#man-data-003).
-- Preconditions: R and the corresponding receiving location context are both outdoor.
-- Assumptions: Q-005. See the central register.
+- **Description / Preconditions:** R and the receiver’s comparison type are both outdoor.
+- **Test Data:** [MAN-DATA-003](test-data-requirements.md#man-data-003)
+- **Priority:** Medium
+- **Requirement:** MAN-BR-003, MAN-DEL-001
 
-**Steps**
+**Steps to Reproduce**
 
-1. Verify the preconditions and capture the initial assignment.
-2. Confirm both configured types, submit, and read the saved assignment.
+1. Confirm both types.
+2. Submit the reassignment and read the saved owner.
 
-**Expected results**
+**Expected Result**
 
-Matching outdoor types do not prevent an otherwise eligible reassignment. R is assigned to B.
+Matching outdoor types allow the otherwise eligible move. B owns R.
 
-**Postconditions and cleanup**
+**Actual Result:**
 
-Preserve the outcome evidence and reset the fixture following the execution conventions.
-
-**Execution status:** Not Executed
+**Status:** Not Executed
 
 ### MAN-TC-004
 
-**Available agent with a disjoint route**
+**Reassign to an agent with a non-overlapping route**
 
-- Related requirements: MAN-BR-002, MAN-DEL-001.
-- Business rules: BR-02.
-- Category: Functional. Priority: High. Decision rule: DT-01.
-- Test data: [MAN-DATA-004](test-data-requirements.md#man-data-004).
-- Preconditions: B has an active route 12:00–13:00 UTC on R's route date.
-- Assumptions: None specific to this case.
+- **Description / Preconditions:** B has an active route 12:00–13:00 UTC on R's route date.
+- **Test Data:** [MAN-DATA-004](test-data-requirements.md#man-data-004)
+- **Priority:** High
+- **Requirement:** MAN-BR-002, MAN-DEL-001
 
-**Steps**
+**Steps to Reproduce**
 
-1. Verify the preconditions and capture the initial assignment.
-2. Compare B's existing route to R, then submit and inspect B's schedule.
+1. Compare R with B’s existing 12:00–13:00 UTC route.
+2. Submit the reassignment and check B’s saved schedule.
 
-**Expected results**
+**Expected Result**
 
 R is assigned to B, and B's pre-existing non-overlapping route remains assigned at its original time.
 
-**Postconditions and cleanup**
+**Actual Result:**
 
-Preserve the outcome evidence and reset the fixture following the execution conventions.
-
-**Execution status:** Not Executed
+**Status:** Not Executed
 
 ### MAN-TC-005
 
-**Verify assignment handover**
+**Verify both agent schedules after reassignment**
 
-- Related requirements: MAN-BR-001, MAN-BR-002, MAN-BR-003, MAN-DEL-001.
-- Business rules: BR-01, BR-02, BR-03.
-- Category: Functional. Priority: High. Decision rule: DT-01.
-- Test data: [MAN-DATA-005](test-data-requirements.md#man-data-005).
-- Preconditions: Use two separate agent views where supported. Confirm R starts assigned only to A.
-- Assumptions: Q-014. See the central register.
+- **Description / Preconditions:** Use two separate agent views where supported. Confirm R starts assigned only to A.
+- **Test Data:** [MAN-DATA-005](test-data-requirements.md#man-data-005)
+- **Priority:** High
+- **Requirement:** MAN-BR-001, MAN-BR-002, MAN-BR-003, MAN-DEL-001
 
-**Steps**
+**Steps to Reproduce**
 
-1. Verify the preconditions and capture the initial assignment.
-2. Submit eligible reassignment. Refresh each agent view and compare the same route identifier with the saved manager view.
+1. Submit the eligible move from A to B.
+2. Refresh both agent views and compare the route ID with the manager’s saved assignment.
 
-**Expected results**
+**Expected Result**
 
 The effective assignment is B. Proposed downstream check: A's active schedule no longer offers R and B's schedule shows R, without duplicate active assignment.
 
-**Postconditions and cleanup**
+**Actual Result:**
 
-Preserve the outcome evidence and reset the fixture following the execution conventions.
-
-**Execution status:** Not Executed
+**Status:** Not Executed
 
 ### MAN-TC-006
 
-**Reject after campaign has started**
+**Reject reassignment after campaign start**
 
-- Related requirements: MAN-BR-001, MAN-DEL-001.
-- Business rules: BR-01.
-- Category: Negative. Priority: High. Decision rule: DT-03.
-- Test data: [MAN-DATA-006](test-data-requirements.md#man-data-006).
-- Preconditions: Authoritative campaign start C=T−24h; other gates pass.
-- Assumptions: Q-001. See the central register.
+- **Description / Preconditions:** Authoritative campaign start C=T−24h; other gates pass.
+- **Test Data:** [MAN-DATA-006](test-data-requirements.md#man-data-006)
+- **Priority:** High
+- **Requirement:** MAN-BR-001, MAN-DEL-001
 
-**Steps**
+**Steps to Reproduce**
 
-1. Verify the preconditions and capture the initial assignment.
-2. Verify campaign has started, submit reassignment, then inspect persisted owner.
+1. Confirm the campaign has started.
+2. Submit the reassignment and read the saved owner.
 
-**Expected results**
+**Expected Result**
 
-Assignment remains A. No success is reported.
+A remains assigned to R. The operation does not report success.
 
-**Postconditions and cleanup**
+**Actual Result:**
 
-Preserve the outcome evidence and reset the fixture following the execution conventions.
-
-**Execution status:** Not Executed
+**Status:** Not Executed
 
 ### MAN-TC-007
 
 **Reject same-campaign overlap**
 
-- Related requirements: MAN-BR-002, MAN-DEL-001.
-- Business rules: BR-02.
-- Category: Negative. Priority: High. Decision rule: DT-04.
-- Test data: [MAN-DATA-007](test-data-requirements.md#man-data-007).
-- Preconditions: B has an active Alpha route 10:15–10:45 UTC on R's date.
-- Assumptions: None specific to this case.
+- **Description / Preconditions:** B has an active Alpha route 10:15–10:45 UTC on R's date.
+- **Test Data:** [MAN-DATA-007](test-data-requirements.md#man-data-007)
+- **Priority:** High
+- **Requirement:** MAN-BR-002, MAN-DEL-001
 
-**Steps**
+**Steps to Reproduce**
 
-1. Verify the preconditions and capture the initial assignment.
-2. Confirm both route windows in Alpha, attempt reassignment, and inspect both owners.
+1. Confirm both route windows in Alpha, attempt reassignment, and inspect both owners.
 
-**Expected results**
+**Expected Result**
 
 R remains with A and B retains the original conflicting route.
 
-**Postconditions and cleanup**
+**Actual Result:**
 
-Preserve the outcome evidence and reset the fixture following the execution conventions.
-
-**Execution status:** Not Executed
+**Status:** Not Executed
 
 ### MAN-TC-008
 
-**Reject cross-campaign overlap**
+**Reject an overlap in another campaign**
 
-- Related requirements: MAN-BR-002, MAN-DEL-001.
-- Business rules: BR-02.
-- Category: Negative. Priority: High. Decision rule: DT-04.
-- Test data: [MAN-DATA-008](test-data-requirements.md#man-data-008).
-- Preconditions: B has an active Beta route 10:15–10:45 UTC on R's date; both campaigns are future and manager is authorized for both.
-- Assumptions: Q-007. See the central register.
+- **Description / Preconditions:** Both campaigns are future and the manager can act in both. B has an active Beta route from 10:15 to 10:45 UTC on R’s date.
+- **Test Data:** [MAN-DATA-008](test-data-requirements.md#man-data-008)
+- **Priority:** High
+- **Requirement:** MAN-BR-002, MAN-DEL-001
 
-**Steps**
+**Steps to Reproduce**
 
-1. Verify the preconditions and capture the initial assignment.
-2. Open R in Alpha, attempt to assign to B in Beta, and compare both schedules.
+1. Attempt to reassign R from A in Alpha to B in Beta.
+2. Read R’s saved owner and B’s Beta schedule.
 
-**Expected results**
+**Expected Result**
 
-R stays with A. The conflicting Beta route remains with B.
+R stays with A. B keeps the existing Beta route and does not acquire R.
 
-**Postconditions and cleanup**
+**Actual Result:**
 
-Preserve the outcome evidence and reset the fixture following the execution conventions.
-
-**Execution status:** Not Executed
+**Status:** Not Executed
 
 ### MAN-TC-009
 
 **Reject indoor route against outdoor type**
 
-- Related requirements: MAN-BR-003, MAN-DEL-001.
-- Business rules: BR-03.
-- Category: Negative. Priority: High. Decision rule: DT-05.
-- Test data: [MAN-DATA-009](test-data-requirements.md#man-data-009).
-- Preconditions: R is indoor; the agreed receiving comparison type is outdoor.
-- Assumptions: Q-005. See the central register.
+- **Description / Preconditions:** R is indoor; the receiver’s agreed comparison type is outdoor.
+- **Test Data:** [MAN-DATA-009](test-data-requirements.md#man-data-009)
+- **Priority:** High
+- **Requirement:** MAN-BR-003, MAN-DEL-001
 
-**Steps**
+**Steps to Reproduce**
 
-1. Verify the preconditions and capture the initial assignment.
-2. Confirm the compared entities and their types, submit, and read the saved owner.
+1. Confirm the compared entities and their types, submit, and read the saved owner.
 
-**Expected results**
+**Expected Result**
 
 R remains with A under the confirmed type comparison rule.
 
-**Postconditions and cleanup**
+**Actual Result:**
 
-Preserve the outcome evidence and reset the fixture following the execution conventions.
-
-**Execution status:** Not Executed
+**Status:** Not Executed
 
 ### MAN-TC-010
 
 **Reject outdoor route against indoor type**
 
-- Related requirements: MAN-BR-003, MAN-DEL-001.
-- Business rules: BR-03.
-- Category: Negative. Priority: High. Decision rule: DT-05.
-- Test data: [MAN-DATA-010](test-data-requirements.md#man-data-010).
-- Preconditions: R is outdoor; the agreed receiving comparison type is indoor.
-- Assumptions: Q-005. See the central register.
+- **Description / Preconditions:** R is outdoor; the receiver’s agreed comparison type is indoor.
+- **Test Data:** [MAN-DATA-010](test-data-requirements.md#man-data-010)
+- **Priority:** High
+- **Requirement:** MAN-BR-003, MAN-DEL-001
 
-**Steps**
+**Steps to Reproduce**
 
-1. Verify the preconditions and capture the initial assignment.
-2. Confirm the inverse mismatch, submit, and read the saved owner.
+1. Confirm the inverse mismatch, submit, and read the saved owner.
 
-**Expected results**
+**Expected Result**
 
 R remains with A under the confirmed type comparison rule.
 
-**Postconditions and cleanup**
+**Actual Result:**
 
-Preserve the outcome evidence and reset the fixture following the execution conventions.
-
-**Execution status:** Not Executed
+**Status:** Not Executed
 
 ### MAN-TC-011
 
-**Reject when start and conflict both fail**
+**Reject when the campaign has started and schedules overlap**
 
-- Related requirements: MAN-BR-001, MAN-BR-002, MAN-DEL-001.
-- Business rules: BR-01, BR-02.
-- Category: Negative. Priority: High. Decision rule: DT-07.
-- Test data: [MAN-DATA-011](test-data-requirements.md#man-data-011).
-- Preconditions: C=T−24h; B has an active route 10:15–10:45 UTC on R's date.
-- Assumptions: Q-001. See the central register.
+- **Description / Preconditions:** C=T−24h; B has an active route 10:15–10:45 UTC on R's date.
+- **Test Data:** [MAN-DATA-011](test-data-requirements.md#man-data-011)
+- **Priority:** High
+- **Requirement:** MAN-BR-001, MAN-BR-002, MAN-DEL-001
 
-**Steps**
+**Steps to Reproduce**
 
-1. Verify the preconditions and capture the initial assignment.
-2. Submit while both failures exist and inspect persisted assignment and any user feedback.
+1. Submit while the campaign-start and overlap checks both fail.
+2. Read the saved owner and capture any validation feedback.
 
-**Expected results**
+**Expected Result**
 
 R remains with A. Record presented feedback without assuming validation order or exact wording.
 
-**Postconditions and cleanup**
+**Actual Result:**
 
-Preserve the outcome evidence and reset the fixture following the execution conventions.
-
-**Execution status:** Not Executed
+**Status:** Not Executed
 
 ### MAN-TC-012
 
 **Missing location type**
 
-- Related requirements: MAN-BR-003, MAN-DEL-001.
-- Business rules: BR-03.
-- Category: Negative. Priority: Medium. Decision rule: DT-10.
-- Test data: [MAN-DATA-012](test-data-requirements.md#man-data-012).
-- Preconditions: One of the two compared type values is unset in a supported test dataset.
-- Assumptions: Q-005. See the central register.
+- **Description / Preconditions:** One of the two compared type values is unset in a supported test dataset.
+- **Test Data:** [MAN-DATA-012](test-data-requirements.md#man-data-012)
+- **Priority:** Medium
+- **Requirement:** MAN-BR-003, MAN-DEL-001
 
-**Steps**
+**Steps to Reproduce**
 
-1. Verify the preconditions and capture the initial assignment.
-2. Confirm which value is missing, submit, and record validation feedback and persisted owner.
+1. Confirm which value is missing, submit, and record validation feedback and saved owner.
 
-**Expected results**
+**Expected Result**
 
 Diagnostic. Record whether incomplete type data blocks the operation. Proposed safe handling keeps A assigned until a valid match is established.
 
-**Postconditions and cleanup**
+**Actual Result:**
 
-Preserve the outcome evidence and reset the fixture following the execution conventions.
-
-**Execution status:** Not Executed
+**Status:** Not Executed
 
 ### MAN-TC-013
 
 **Stale receiving-agent reference**
 
-- Related requirements: MAN-BR-002, MAN-DEL-001.
-- Business rules: BR-02.
-- Category: Negative. Priority: Medium. Decision rule: DT-10.
-- Test data: [MAN-DATA-013](test-data-requirements.md#man-data-013).
-- Preconditions: B is selectable initially; controlled setup makes B ineligible or removes the reference before submission.
-- Assumptions: Q-014. See the central register.
+- **Description / Preconditions:** B is selectable initially; controlled setup makes B ineligible or removes the reference before submission.
+- **Test Data:** [MAN-DATA-013](test-data-requirements.md#man-data-013)
+- **Priority:** Medium
+- **Requirement:** MAN-BR-002, MAN-DEL-001
 
-**Steps**
+**Steps to Reproduce**
 
-1. Verify the preconditions and capture the initial assignment.
-2. Select B, have the environment operator invalidate B, then submit the previously selected assignment.
+1. Select B, have the environment operator invalidate B, then submit the previously selected assignment.
 
-**Expected results**
+**Expected Result**
 
-Proposed integrity check: the saved route does not point to a stale or invalid agent. Record feedback and side effects.
+Proposed: the saved route does not point to a stale or invalid agent. Record feedback and side effects.
 
-**Postconditions and cleanup**
+**Actual Result:**
 
-Preserve the outcome evidence and reset the fixture following the execution conventions.
-
-**Execution status:** Not Executed
+**Status:** Not Executed
 
 ### MAN-TC-014
 
 **Stale route reference**
 
-- Related requirements: MAN-BR-006, MAN-DEL-001.
-- Business rules: BR-06.
-- Category: Negative. Priority: Medium. Decision rule: DT-10.
-- Test data: [MAN-DATA-014](test-data-requirements.md#man-data-014).
-- Preconditions: Open R in two sessions. Use approved setup to remove or invalidate R in the second session.
-- Assumptions: Q-014. See the central register.
+- **Description / Preconditions:** Open R in two sessions. Use approved setup to remove or invalidate R in the second session.
+- **Test Data:** [MAN-DATA-014](test-data-requirements.md#man-data-014)
+- **Priority:** Medium
+- **Requirement:** MAN-BR-006, MAN-DEL-001
 
-**Steps**
+**Steps to Reproduce**
 
-1. Verify the preconditions and capture the initial assignment.
-2. In the first session submit the previously loaded reassignment and refresh the route view.
+1. In the first session submit the previously loaded reassignment and refresh the route view.
 
-**Expected results**
+**Expected Result**
 
-Proposed integrity check: the action does not recreate the removed route or write a successful reassignment for an invalid reference. Record the actual outcome.
+Proposed: the action does not recreate the removed route or write a successful reassignment for an invalid reference. Record the actual outcome.
 
-**Postconditions and cleanup**
+**Actual Result:**
 
-Preserve the outcome evidence and reset the fixture following the execution conventions.
-
-**Execution status:** Not Executed
+**Status:** Not Executed
 
 ### MAN-TC-015
 
-**One second before campaign start**
+**Submit one second before campaign start**
 
-- Related requirements: MAN-BR-001, MAN-DEL-001.
-- Business rules: BR-01.
-- Category: Boundary. Priority: High. Decision rule: DT-01.
-- Test data: [MAN-DATA-015](test-data-requirements.md#man-data-015).
-- Preconditions: Submit at C−1 second in a controlled isolated case; all other gates pass.
-- Assumptions: Q-001, Q-004. See the central register.
+- **Description / Preconditions:** Submit at C−1 second in a controlled isolated case; all other gates pass.
+- **Test Data:** [MAN-DATA-015](test-data-requirements.md#man-data-015)
+- **Priority:** High
+- **Requirement:** MAN-BR-001, MAN-DEL-001
 
-**Steps**
+**Steps to Reproduce**
 
-1. Verify the preconditions and capture the initial assignment.
-2. Confirm authoritative evaluation time, submit, and read assignment. Repeat only as a separate planned calendar-date variant if that is the agreed policy.
+1. Confirm the authoritative evaluation time is C−1 second.
+2. Submit and check the saved owner. Run the calendar-date variant on a separate copy if that policy applies.
 
-**Expected results**
+**Expected Result**
 
 Under the timestamp model R transfers to B. Under a date-based policy apply the agreed local-date cutoff. Do not adjudicate before confirming the model.
 
-**Postconditions and cleanup**
+**Actual Result:**
 
-Preserve the outcome evidence and reset the fixture following the execution conventions.
-
-**Execution status:** Not Executed
+**Status:** Not Executed
 
 ### MAN-TC-016
 
-**Exactly at campaign start**
+**Submit exactly at campaign start**
 
-- Related requirements: MAN-BR-001, MAN-DEL-001.
-- Business rules: BR-01.
-- Category: Boundary. Priority: High. Decision rule: DT-03.
-- Test data: [MAN-DATA-016](test-data-requirements.md#man-data-016).
-- Preconditions: Submit at C exactly using controlled time or prepared data.
-- Assumptions: Q-001, Q-004. See the central register.
+- **Description / Preconditions:** Submit at C exactly using controlled time or prepared data.
+- **Test Data:** [MAN-DATA-016](test-data-requirements.md#man-data-016)
+- **Priority:** High
+- **Requirement:** MAN-BR-001, MAN-DEL-001
 
-**Steps**
+**Steps to Reproduce**
 
-1. Verify the preconditions and capture the initial assignment.
-2. Confirm the evaluated boundary instant and submit. Inspect persisted owner.
+1. Confirm the evaluated instant is C.
+2. Submit once and check the saved owner.
 
-**Expected results**
+**Expected Result**
 
 Under the timestamp model R remains with A at C. Under a calendar-date policy apply its agreed cutoff.
 
-**Postconditions and cleanup**
+**Actual Result:**
 
-Preserve the outcome evidence and reset the fixture following the execution conventions.
-
-**Execution status:** Not Executed
+**Status:** Not Executed
 
 ### MAN-TC-017
 
-**One second after campaign start**
+**Submit one second after campaign start**
 
-- Related requirements: MAN-BR-001, MAN-DEL-001.
-- Business rules: BR-01.
-- Category: Boundary. Priority: High. Decision rule: DT-03.
-- Test data: [MAN-DATA-017](test-data-requirements.md#man-data-017).
-- Preconditions: Submit at C+1 second using an isolated dataset.
-- Assumptions: Q-001, Q-004. See the central register.
+- **Description / Preconditions:** Submit at C+1 second using an isolated dataset.
+- **Test Data:** [MAN-DATA-017](test-data-requirements.md#man-data-017)
+- **Priority:** High
+- **Requirement:** MAN-BR-001, MAN-DEL-001
 
-**Steps**
+**Steps to Reproduce**
 
-1. Verify the preconditions and capture the initial assignment.
-2. Confirm evaluation time, submit, and inspect persisted owner.
+1. Confirm the evaluated instant is C+1 second.
+2. Submit once and check the saved owner.
 
-**Expected results**
+**Expected Result**
 
 Under the timestamp model R remains with A just after C. Apply the confirmed policy for calendar-date mode.
 
-**Postconditions and cleanup**
+**Actual Result:**
 
-Preserve the outcome evidence and reset the fixture following the execution conventions.
-
-**Execution status:** Not Executed
+**Status:** Not Executed
 
 ### MAN-TC-018
 
 **Beginning of candidate overlaps**
 
-- Related requirements: MAN-BR-002, MAN-DEL-001.
-- Business rules: BR-02.
-- Category: Boundary. Priority: High. Decision rule: DT-04.
-- Test data: [MAN-DATA-018](test-data-requirements.md#man-data-018).
-- Preconditions: B has active route 09:30–10:15 UTC on R's date.
-- Assumptions: None specific to this case.
+- **Description / Preconditions:** B has active route 09:30–10:15 UTC on R's date.
+- **Test Data:** [MAN-DATA-018](test-data-requirements.md#man-data-018)
+- **Priority:** High
+- **Requirement:** MAN-BR-002, MAN-DEL-001
 
-**Steps**
+**Steps to Reproduce**
 
-1. Verify the preconditions and capture the initial assignment.
-2. Compare the crossing intervals, attempt reassignment, and inspect R plus B's existing route.
+1. Compare the crossing intervals, attempt reassignment, and inspect R plus B's existing route.
 
-**Expected results**
+**Expected Result**
 
 R remains with A because the beginning of R overlaps.
 
-**Postconditions and cleanup**
+**Actual Result:**
 
-Preserve the outcome evidence and reset the fixture following the execution conventions.
-
-**Execution status:** Not Executed
+**Status:** Not Executed
 
 ### MAN-TC-019
 
 **End of candidate overlaps**
 
-- Related requirements: MAN-BR-002, MAN-DEL-001.
-- Business rules: BR-02.
-- Category: Boundary. Priority: High. Decision rule: DT-04.
-- Test data: [MAN-DATA-019](test-data-requirements.md#man-data-019).
-- Preconditions: B has active route 10:45–11:30 UTC on R's date.
-- Assumptions: None specific to this case.
+- **Description / Preconditions:** B has active route 10:45–11:30 UTC on R's date.
+- **Test Data:** [MAN-DATA-019](test-data-requirements.md#man-data-019)
+- **Priority:** High
+- **Requirement:** MAN-BR-002, MAN-DEL-001
 
-**Steps**
+**Steps to Reproduce**
 
-1. Verify the preconditions and capture the initial assignment.
-2. Compare the crossing intervals, attempt reassignment, and inspect R plus B's existing route.
+1. Compare the crossing intervals, attempt reassignment, and inspect R plus B's existing route.
 
-**Expected results**
+**Expected Result**
 
 R remains with A because the end of R overlaps.
 
-**Postconditions and cleanup**
+**Actual Result:**
 
-Preserve the outcome evidence and reset the fixture following the execution conventions.
-
-**Execution status:** Not Executed
+**Status:** Not Executed
 
 ### MAN-TC-020
 
 **Candidate lies inside existing route**
 
-- Related requirements: MAN-BR-002, MAN-DEL-001.
-- Business rules: BR-02.
-- Category: Boundary. Priority: High. Decision rule: DT-04.
-- Test data: [MAN-DATA-020](test-data-requirements.md#man-data-020).
-- Preconditions: B has active route 09:00–12:00 UTC on R's date.
-- Assumptions: None specific to this case.
+- **Description / Preconditions:** B has active route 09:00–12:00 UTC on R's date.
+- **Test Data:** [MAN-DATA-020](test-data-requirements.md#man-data-020)
+- **Priority:** High
+- **Requirement:** MAN-BR-002, MAN-DEL-001
 
-**Steps**
+**Steps to Reproduce**
 
-1. Verify the preconditions and capture the initial assignment.
-2. Compare containment, submit, and inspect R's saved owner.
+1. Compare containment, submit, and inspect R's saved owner.
 
-**Expected results**
+**Expected Result**
 
 R remains with A because B's route contains all of R.
 
-**Postconditions and cleanup**
+**Actual Result:**
 
-Preserve the outcome evidence and reset the fixture following the execution conventions.
-
-**Execution status:** Not Executed
+**Status:** Not Executed
 
 ### MAN-TC-021
 
 **Existing route lies inside candidate**
 
-- Related requirements: MAN-BR-002, MAN-DEL-001.
-- Business rules: BR-02.
-- Category: Boundary. Priority: High. Decision rule: DT-04.
-- Test data: [MAN-DATA-021](test-data-requirements.md#man-data-021).
-- Preconditions: Use B's active route 10:20–10:40 UTC on R's date. Isolate interval containment from campaign scope.
-- Assumptions: None specific to this case.
+- **Description / Preconditions:** Use B's active route 10:20–10:40 UTC on R's date. Isolate interval containment from campaign scope.
+- **Test Data:** [MAN-DATA-021](test-data-requirements.md#man-data-021)
+- **Priority:** High
+- **Requirement:** MAN-BR-002, MAN-DEL-001
 
-**Steps**
+**Steps to Reproduce**
 
-1. Verify the preconditions and capture the initial assignment.
-2. Check containment from both endpoints, submit, and inspect R.
+1. Check containment from both endpoints, submit, and inspect R.
 
-**Expected results**
+**Expected Result**
 
 R remains with A. An overlap check that compares only R's endpoints would miss this conflict.
 
-**Postconditions and cleanup**
+**Actual Result:**
 
-Preserve the outcome evidence and reset the fixture following the execution conventions.
-
-**Execution status:** Not Executed
+**Status:** Not Executed
 
 ### MAN-TC-022
 
 **Identical schedule**
 
-- Related requirements: MAN-BR-002, MAN-DEL-001.
-- Business rules: BR-02.
-- Category: Boundary. Priority: High. Decision rule: DT-04.
-- Test data: [MAN-DATA-022](test-data-requirements.md#man-data-022).
-- Preconditions: B has active route 10:00–11:00 UTC on R's date.
-- Assumptions: None specific to this case.
+- **Description / Preconditions:** B has active route 10:00–11:00 UTC on R's date.
+- **Test Data:** [MAN-DATA-022](test-data-requirements.md#man-data-022)
+- **Priority:** High
+- **Requirement:** MAN-BR-002, MAN-DEL-001
 
-**Steps**
+**Steps to Reproduce**
 
-1. Verify the preconditions and capture the initial assignment.
-2. Compare both start and end times, submit, and inspect the owner and B's unchanged route.
+1. Compare both start and end times, submit, and inspect the owner and B's unchanged route.
 
-**Expected results**
+**Expected Result**
 
 R remains with A. Identical windows conflict.
 
-**Postconditions and cleanup**
+**Actual Result:**
 
-Preserve the outcome evidence and reset the fixture following the execution conventions.
-
-**Execution status:** Not Executed
+**Status:** Not Executed
 
 ### MAN-TC-023
 
 **One-minute overlap**
 
-- Related requirements: MAN-BR-002, MAN-DEL-001.
-- Business rules: BR-02.
-- Category: Boundary. Priority: High. Decision rule: DT-04.
-- Test data: [MAN-DATA-023](test-data-requirements.md#man-data-023).
-- Preconditions: B has active route 10:59–12:00 UTC on R's date.
-- Assumptions: None specific to this case.
+- **Description / Preconditions:** B has active route 10:59–12:00 UTC on R's date.
+- **Test Data:** [MAN-DATA-023](test-data-requirements.md#man-data-023)
+- **Priority:** High
+- **Requirement:** MAN-BR-002, MAN-DEL-001
 
-**Steps**
+**Steps to Reproduce**
 
-1. Verify the preconditions and capture the initial assignment.
-2. Verify one minute of overlap and attempt reassignment.
+1. Verify one minute of overlap and attempt reassignment.
 
-**Expected results**
+**Expected Result**
 
 R remains with A despite the short overlap.
 
-**Postconditions and cleanup**
+**Actual Result:**
 
-Preserve the outcome evidence and reset the fixture following the execution conventions.
-
-**Execution status:** Not Executed
+**Status:** Not Executed
 
 ### MAN-TC-024
 
-**Adjacent schedule**
+**Check adjacency at both route boundaries**
 
-- Related requirements: MAN-BR-002, MAN-DEL-001.
-- Business rules: BR-02.
-- Category: Boundary. Priority: Medium. Decision rule: DT-01.
-- Test data: [MAN-DATA-024](test-data-requirements.md#man-data-024).
-- Preconditions: B has an active route 09:00–10:00 UTC. Prepare an independent mirror variant at 11:00–12:00 UTC.
-- Assumptions: Q-003. See the central register.
+- **Description / Preconditions:** B has an active route 09:00–10:00 UTC. Prepare an independent mirror variant at 11:00–12:00 UTC.
+- **Test Data:** [MAN-DATA-024](test-data-requirements.md#man-data-024)
+- **Priority:** Medium
+- **Requirement:** MAN-BR-002, MAN-DEL-001
 
-**Steps**
+**Steps to Reproduce**
 
-1. Verify the preconditions and capture the initial assignment.
-2. For each variant independently, verify the shared boundary, submit, and record the saved outcome.
+1. Confirm the shared endpoint for each mirror variant.
+2. Submit once per isolated variant and read the saved owner.
 
-**Expected results**
+**Expected Result**
 
 Under the proposed half-open model both variants are eligible. Final verdict depends on the agreed interval semantics.
 
-**Postconditions and cleanup**
+**Actual Result:**
 
-Preserve the outcome evidence and reset the fixture following the execution conventions.
-
-**Execution status:** Not Executed
+**Status:** Not Executed
 
 ### MAN-TC-025
 
-**Overlap across midnight**
+**Reject an overlap across midnight**
 
-- Related requirements: MAN-BR-002, MAN-DEL-001.
-- Business rules: BR-02.
-- Category: Boundary. Priority: High. Decision rule: DT-04.
-- Test data: [MAN-DATA-025](test-data-requirements.md#man-data-025).
-- Preconditions: R is 23:30–00:30 UTC next day; B's active route is 00:15–01:00 UTC on that next day.
-- Assumptions: Q-004. See the central register.
+- **Description / Preconditions:** R is 23:30–00:30 UTC next day; B's active route is 00:15–01:00 UTC on that next day.
+- **Test Data:** [MAN-DATA-025](test-data-requirements.md#man-data-025)
+- **Priority:** High
+- **Requirement:** MAN-BR-002, MAN-DEL-001
 
-**Steps**
+**Steps to Reproduce**
 
-1. Verify the preconditions and capture the initial assignment.
-2. Check the date on both ends, submit, and inspect the saved schedules.
+1. Confirm the date and UTC time at both ends of each route.
+2. Attempt the reassignment and inspect both saved schedules.
 
-**Expected results**
+**Expected Result**
 
 R remains with A because the intervals intersect across midnight.
 
-**Postconditions and cleanup**
+**Actual Result:**
 
-Preserve the outcome evidence and reset the fixture following the execution conventions.
-
-**Execution status:** Not Executed
+**Status:** Not Executed
 
 ### MAN-TC-026
 
 **Immediately after successful reassignment**
 
-- Related requirements: MAN-BR-006, MAN-DEL-001.
-- Business rules: BR-06.
-- Category: Boundary. Priority: High. Decision rule: DT-06.
-- Test data: [MAN-DATA-026](test-data-requirements.md#man-data-026).
-- Preconditions: Prepare a successful A-to-B change at L=T and an otherwise eligible agent C.
-- Assumptions: Q-009. See the central register.
+- **Description / Preconditions:** Prepare a successful A-to-B change at L=T and an otherwise eligible agent C.
+- **Test Data:** [MAN-DATA-026](test-data-requirements.md#man-data-026)
+- **Priority:** High
+- **Requirement:** MAN-BR-006, MAN-DEL-001
 
-- Verification procedures: AUD-01, AUD-05, EML-01, EML-04. See the [evidence matrix](audit-email-evidence-matrix.md).
+**Steps to Reproduce**
 
-**Steps**
+1. Confirm the first success and immediately attempt B-to-C before expiry. Inspect the current owner.
 
-1. Verify the preconditions and capture the initial assignment.
-2. Confirm the first success and immediately attempt B-to-C before expiry. Inspect the current owner.
-
-**Expected results**
+**Expected Result**
 
 The second move is rejected and B remains assigned. The successful A-to-B change stays intact.
+Evidence: AUD-01, AUD-05, EML-01, EML-04.
 
-**Postconditions and cleanup**
+**Actual Result:**
 
-Preserve the outcome evidence and reset the fixture following the execution conventions.
-
-**Execution status:** Not Executed
+**Status:** Not Executed
 
 ### MAN-TC-027
 
 **One second before lock expiry**
 
-- Related requirements: MAN-BR-006, MAN-DEL-001.
-- Business rules: BR-06.
-- Category: Boundary. Priority: High. Decision rule: DT-06.
-- Test data: [MAN-DATA-027](test-data-requirements.md#man-data-027).
-- Preconditions: R is assigned to B after success at L. Attempt B-to-C at E−1 second, where E=L+24 elapsed hours is the proposed expiry.
-- Assumptions: Q-009. See the central register.
+- **Description / Preconditions:** R is assigned to B after success at L. Attempt B-to-C at E−1 second, where E=L+24 elapsed hours is the proposed expiry.
+- **Test Data:** [MAN-DATA-027](test-data-requirements.md#man-data-027)
+- **Priority:** High
+- **Requirement:** MAN-BR-006, MAN-DEL-001
 
-**Steps**
+**Steps to Reproduce**
 
-1. Verify the preconditions and capture the initial assignment.
-2. Confirm the prepared timestamps and submit at the controlled instant.
+1. Confirm the prepared timestamps and submit at the controlled instant.
 
-**Expected results**
+**Expected Result**
 
 Under the elapsed-hours model B remains assigned and the lock still blocks the change.
 
-**Postconditions and cleanup**
+**Actual Result:**
 
-Preserve the outcome evidence and reset the fixture following the execution conventions.
-
-**Execution status:** Not Executed
+**Status:** Not Executed
 
 ### MAN-TC-028
 
-**Exactly at lock expiry**
+**Submit exactly at 24-hour lock expiry**
 
-- Related requirements: MAN-BR-006, MAN-DEL-001.
-- Business rules: BR-06.
-- Category: Boundary. Priority: High. Decision rule: DT-01.
-- Test data: [MAN-DATA-028](test-data-requirements.md#man-data-028).
-- Preconditions: Prepare R assigned to B with L recorded. Evaluate at proposed E=L+24 elapsed hours. C is available and all other gates pass.
-- Assumptions: Q-009. See the central register.
+- **Description / Preconditions:** Prepare R assigned to B with L recorded. Evaluate at proposed E=L+24 elapsed hours. C is available and all other gates pass.
+- **Test Data:** [MAN-DATA-028](test-data-requirements.md#man-data-028)
+- **Priority:** High
+- **Requirement:** MAN-BR-006, MAN-DEL-001
 
-- Verification procedures: AUD-01, AUD-02, EML-01, EML-02. See the [evidence matrix](audit-email-evidence-matrix.md).
+**Steps to Reproduce**
 
-**Steps**
+1. Confirm the saved lock started at L and evaluate at L+24 elapsed hours.
+2. Submit B-to-C and verify the saved owner and any new lock.
 
-1. Verify the preconditions and capture the initial assignment.
-2. Submit B-to-C at controlled E and verify owner and resulting lock.
-
-**Expected results**
+**Expected Result**
 
 Under the proposed expiry convention R becomes eligible at E. A successful B-to-C change starts a new lock.
+Evidence: AUD-01, AUD-02, EML-01, EML-02.
 
-**Postconditions and cleanup**
+**Actual Result:**
 
-Preserve the outcome evidence and reset the fixture following the execution conventions.
-
-**Execution status:** Not Executed
+**Status:** Not Executed
 
 ### MAN-TC-029
 
 **One second after lock expiry**
 
-- Related requirements: MAN-BR-006, MAN-DEL-001.
-- Business rules: BR-06.
-- Category: Boundary. Priority: High. Decision rule: DT-01.
-- Test data: [MAN-DATA-029](test-data-requirements.md#man-data-029).
-- Preconditions: Use a fresh copy of the locked route with R assigned to B. Attempt B-to-C at E+1 second, and isolate all other gates.
-- Assumptions: Q-009. See the central register.
+- **Description / Preconditions:** Use a fresh copy of the locked route with R assigned to B. Attempt B-to-C at E+1 second, and isolate all other gates.
+- **Test Data:** [MAN-DATA-029](test-data-requirements.md#man-data-029)
+- **Priority:** High
+- **Requirement:** MAN-BR-006, MAN-DEL-001
 
-- Verification procedures: AUD-01, AUD-02, EML-01, EML-02. See the [evidence matrix](audit-email-evidence-matrix.md).
+**Steps to Reproduce**
 
-**Steps**
+1. Confirm the timestamp and submit. Refresh the stored assignment and capture side effects.
 
-1. Verify the preconditions and capture the initial assignment.
-2. Confirm the timestamp and submit. Refresh the stored assignment and capture side effects.
-
-**Expected results**
+**Expected Result**
 
 Under the proposed expiry convention R moves to C and a new lock applies after success.
+Evidence: AUD-01, AUD-02, EML-01, EML-02.
 
-**Postconditions and cleanup**
+**Actual Result:**
 
-Preserve the outcome evidence and reset the fixture following the execution conventions.
-
-**Execution status:** Not Executed
+**Status:** Not Executed
 
 ### MAN-TC-030
 
-**Expiry does not bypass another gate**
+**Recheck the other gates after lock expiry**
 
-- Related requirements: MAN-BR-001, MAN-BR-002, MAN-BR-003, MAN-BR-006, MAN-DEL-001.
-- Business rules: BR-01, BR-02, BR-03, BR-06.
-- Category: Boundary. Priority: High. Decision rule: DT-09.
-- Test data: [MAN-DATA-030](test-data-requirements.md#man-data-030).
-- Preconditions: Use four independent expired copies assigned to B. In turn set campaign started, C conflicting, type mismatch, or manager unauthorized.
-- Assumptions: Q-001, Q-005, Q-007, Q-009. See the central register.
+- **Description / Preconditions:** Use four independent expired copies assigned to B. In turn set campaign started, C conflicting, type mismatch, or manager unauthorized.
+- **Test Data:** [MAN-DATA-030](test-data-requirements.md#man-data-030)
+- **Priority:** High
+- **Requirement:** MAN-BR-001, MAN-BR-002, MAN-BR-003, MAN-BR-006, MAN-DEL-001
 
-**Steps**
+**Steps to Reproduce**
 
-1. Verify the preconditions and capture the initial assignment.
-2. For each fresh copy verify expiry and the failing gate, then attempt B-to-C and inspect owner.
+1. Verify expiry and the single failed gate in each fresh copy.
+2. Attempt B-to-C in each copy and read the saved owner.
 
-**Expected results**
+**Expected Result**
 
 Expiry removes only the lock restriction. A failed applicable gate still blocks the change and B remains assigned.
 
-**Postconditions and cleanup**
+**Actual Result:**
 
-Preserve the outcome evidence and reset the fixture following the execution conventions.
-
-**Execution status:** Not Executed
+**Status:** Not Executed
 
 ### MAN-TC-031
 
 **Time authority at offset transition**
 
-- Related requirements: MAN-BR-001, MAN-BR-002, MAN-BR-006, MAN-DEL-001.
-- Business rules: BR-01, BR-02, BR-06.
-- Category: Boundary. Priority: Medium. Decision rule: DT-10.
-- Test data: [MAN-DATA-031](test-data-requirements.md#man-data-031).
-- Preconditions: Use a test zone with a daylight-saving transition during the interval beginning at L. Prepare equivalent UTC instants with two different client offsets.
-- Assumptions: Q-001, Q-004, Q-009. See the central register.
+- **Description / Preconditions:** Use a test zone with a daylight-saving transition during the interval beginning at L. Prepare equivalent UTC instants with two different client offsets.
+- **Test Data:** [MAN-DATA-031](test-data-requirements.md#man-data-031)
+- **Priority:** Medium
+- **Requirement:** MAN-BR-001, MAN-BR-002, MAN-BR-006, MAN-DEL-001
 
-**Steps**
+**Steps to Reproduce**
 
-1. Verify the preconditions and capture the initial assignment.
-2. Evaluate equivalent schedule and lock instants under both offsets. Capture authoritative timestamps and the two resulting decisions.
+1. Evaluate equivalent schedule and lock instants under both offsets. Capture authoritative timestamps and the two resulting decisions.
 
-**Expected results**
+**Expected Result**
 
 Diagnostic until time policy is confirmed. Proposed elapsed-hours handling and normalized schedules yield the same decisions for the same instant.
 
-**Postconditions and cleanup**
+**Actual Result:**
 
-Preserve the outcome evidence and reset the fixture following the execution conventions.
-
-**Execution status:** Not Executed
+**Status:** Not Executed
 
 ### MAN-TC-032
 
 **Cancelled or inactive conflicting route**
 
-- Related requirements: MAN-BR-002, MAN-DEL-001.
-- Business rules: BR-02.
-- Category: Boundary. Priority: Medium. Decision rule: DT-10.
-- Test data: [MAN-DATA-032](test-data-requirements.md#man-data-032).
-- Preconditions: Prepare B with the same overlapping route in active, cancelled and inactive states in three independent copies.
-- Assumptions: Q-006. See the central register.
+- **Description / Preconditions:** Prepare B with the same overlapping route in active, cancelled and inactive states in three independent copies.
+- **Test Data:** [MAN-DATA-032](test-data-requirements.md#man-data-032)
+- **Priority:** Medium
+- **Requirement:** MAN-BR-002, MAN-DEL-001
 
-**Steps**
+**Steps to Reproduce**
 
-1. Verify the preconditions and capture the initial assignment.
-2. Attempt each case once. Capture the configured state and final owner for each attempt.
+1. Attempt each case once. Capture the configured state and final owner for each attempt.
 
-**Expected results**
+**Expected Result**
 
 Active overlap blocks. Cancelled and inactive outcomes remain open pending the conflict policy.
 
-**Postconditions and cleanup**
+**Actual Result:**
 
-Preserve the outcome evidence and reset the fixture following the execution conventions.
-
-**Execution status:** Not Executed
+**Status:** Not Executed
 
 ### MAN-TC-033
 
-**Manager outside campaign scope**
+**Check reassignment with limited campaign permissions**
 
-- Related requirements: MAN-BR-001, MAN-BR-002, MAN-BR-003, MAN-DEL-001.
-- Business rules: BR-01, BR-02, BR-03.
-- Category: Permission. Priority: High. Decision rule: DT-02.
-- Test data: [MAN-DATA-033](test-data-requirements.md#man-data-033).
-- Preconditions: Use source-only, destination-only and neither-scope managers on separate copies.
-- Assumptions: Q-007. See the central register.
+- **Description / Preconditions:** Use source-only, destination-only and neither-scope managers on separate copies.
+- **Test Data:** [MAN-DATA-033](test-data-requirements.md#man-data-033)
+- **Priority:** High
+- **Requirement:** MAN-BR-001, MAN-BR-002, MAN-BR-003, MAN-DEL-001
 
-**Steps**
+**Steps to Reproduce**
 
-1. Verify the preconditions and capture the initial assignment.
-2. Attempt each move. Where authorized for testing, exercise the supported submission action independently of UI availability. Inspect owner from an authorized account.
+1. Attempt the move with each manager scope on a separate copy.
+2. Where approved, check the supported submission action independently of the client. Verify the saved owner with an authorized account.
 
-**Expected results**
+**Expected Result**
 
-Proposed security expectation: scopes that the agreed policy deems insufficient must leave R assigned to A. Record current handling if the policy is unconfirmed.
+Proposed security expectation: scopes that the agreed policy deems insufficient must leave R assigned to A. If policy is unconfirmed, record the outcome as diagnostic.
 
-**Postconditions and cleanup**
+**Actual Result:**
 
-Preserve the outcome evidence and reset the fixture following the execution conventions.
-
-**Execution status:** Not Executed
+**Status:** Not Executed
 
 ### MAN-TC-034
 
 **Read-only user**
 
-- Related requirements: MAN-DEL-001.
-- Business rules: None directly. Proposed authorization coverage under MAN-DEL-001.
-- Category: Permission. Priority: High. Decision rule: DT-02.
-- Test data: [MAN-DATA-034](test-data-requirements.md#man-data-034).
-- Preconditions: Use an account configured to read route data without assignment authority.
-- Assumptions: Q-007. See the central register.
+- **Description / Preconditions:** Use an account configured to read route data without assignment authority.
+- **Test Data:** [MAN-DATA-034](test-data-requirements.md#man-data-034)
+- **Priority:** High
+- **Requirement:** MAN-DEL-001
 
-**Steps**
+**Steps to Reproduce**
 
-1. Verify the preconditions and capture the initial assignment.
-2. Try the action in the supported client. If approved and available, verify the service-side result. Confirm owner with M.
+1. Try the action in the supported client. If approved and available, verify the service-side result. Confirm owner with M.
 
-**Expected results**
+**Expected Result**
 
 Proposed authorization expectation: read permissions alone do not change the assignment.
 
-**Postconditions and cleanup**
+**Actual Result:**
 
-Preserve the outcome evidence and reset the fixture following the execution conventions.
-
-**Execution status:** Not Executed
+**Status:** Not Executed
 
 ### MAN-TC-035
 
 **Field agent role**
 
-- Related requirements: MAN-DEL-001.
-- Business rules: None directly. Proposed authorization coverage under MAN-DEL-001.
-- Category: Permission. Priority: High. Decision rule: DT-02.
-- Test data: [MAN-DATA-035](test-data-requirements.md#man-data-035).
-- Preconditions: Use a field-agent test account without manager privileges.
-- Assumptions: Q-007. See the central register.
+- **Description / Preconditions:** Use a field-agent test account without manager privileges.
+- **Test Data:** [MAN-DATA-035](test-data-requirements.md#man-data-035)
+- **Priority:** High
+- **Requirement:** MAN-DEL-001
 
-**Steps**
+**Steps to Reproduce**
 
-1. Verify the preconditions and capture the initial assignment.
-2. Open its route context and attempt reassignment through authorized test access. Confirm owner with M.
+1. Open its route context and attempt reassignment using approved test access. Confirm owner with M.
 
-**Expected results**
+**Expected Result**
 
 Proposed authorization expectation: a field-agent account without the required permission cannot reassign R.
 
-**Postconditions and cleanup**
+**Actual Result:**
 
-Preserve the outcome evidence and reset the fixture following the execution conventions.
-
-**Execution status:** Not Executed
+**Status:** Not Executed
 
 ### MAN-TC-036
 
 **Unauthenticated or expired session**
 
-- Related requirements: MAN-DEL-001.
-- Business rules: None directly. Proposed authorization coverage under MAN-DEL-001.
-- Category: Permission. Priority: High. Decision rule: DT-02.
-- Test data: [MAN-DATA-036](test-data-requirements.md#man-data-036).
-- Preconditions: Prepare an unauthenticated copy and an expired-session copy after selecting B.
-- Assumptions: Q-007. See the central register.
+- **Description / Preconditions:** Prepare an unauthenticated copy and an expired-session copy after selecting B.
+- **Test Data:** [MAN-DATA-036](test-data-requirements.md#man-data-036)
+- **Priority:** High
+- **Requirement:** MAN-DEL-001
 
-**Steps**
+**Steps to Reproduce**
 
-1. Verify the preconditions and capture the initial assignment.
-2. Try the operation in each copy without restoring authentication. Reopen as M to verify persisted state.
+1. Try the operation in each copy without restoring authentication. Reopen as M to verify persisted state.
 
-**Expected results**
+**Expected Result**
 
 Proposed authorization expectation: neither session changes the assignment or reports a successful move.
 
-**Postconditions and cleanup**
+**Actual Result:**
 
-Preserve the outcome evidence and reset the fixture following the execution conventions.
-
-**Execution status:** Not Executed
+**Status:** Not Executed
 
 ### MAN-TC-037
 
 **Administrator lock override**
 
-- Related requirements: MAN-BR-006, MAN-DEL-001.
-- Business rules: BR-06.
-- Category: Permission. Priority: Medium. Decision rule: DT-08.
-- Test data: [MAN-DATA-037](test-data-requirements.md#man-data-037).
-- Preconditions: Prepare locked R owned by B and a proposed administrator test account.
-- Assumptions: Q-008. See the central register.
+- **Description / Preconditions:** Prepare locked R owned by B and a proposed administrator test account.
+- **Test Data:** [MAN-DATA-037](test-data-requirements.md#man-data-037)
+- **Priority:** Medium
+- **Requirement:** MAN-BR-006, MAN-DEL-001
 
-**Steps**
+**Steps to Reproduce**
 
-1. Verify the preconditions and capture the initial assignment.
-2. Attempt B-to-C during the lock via supported admin access if that operation exists. Record whether override, reason, and audit evidence are supported.
+1. Attempt B-to-C during the lock via supported admin access if that operation exists. Record whether override, reason, and audit evidence are supported.
 
-**Expected results**
+**Expected Result**
 
 Diagnostic until override policy is confirmed. Ordinary lock behavior remains enforced; evaluate an override only against the approved contract.
 
-**Postconditions and cleanup**
+**Actual Result:**
 
-Preserve the outcome evidence and reset the fixture following the execution conventions.
-
-**Execution status:** Not Executed
+**Status:** Not Executed
 
 ### MAN-TC-038
 
-**Audit entry links route and agents**
+**Match a successful move to its audit entry**
 
-- Related requirements: MAN-BR-004, MAN-DEL-001, MAN-DEL-003.
-- Business rules: BR-04.
-- Category: Audit. Priority: High. Decision rule: DT-01.
-- Test data: [MAN-DATA-038](test-data-requirements.md#man-data-038).
-- Preconditions: Provide sanctioned access to audit evidence. Record R, A and B before submission.
-- Assumptions: Q-016. See the central register.
+- **Description / Preconditions:** Use approved access to audit evidence. Record R, A and B before submission.
+- **Test Data:** [MAN-DATA-038](test-data-requirements.md#man-data-038)
+- **Priority:** High
+- **Requirement:** MAN-BR-004, MAN-DEL-001, MAN-DEL-003
 
-- Verification procedures: AUD-01, AUD-02. See the [evidence matrix](audit-email-evidence-matrix.md).
+**Steps to Reproduce**
 
-**Steps**
+1. Submit one reassignment as the manager and confirm it saved.
+2. Find the matching audit entry. Compare the route and both agent IDs if available.
 
-1. Verify the preconditions and capture the initial assignment.
-2. As M submit once and locate the matching successful operation in the available audit evidence. Compare route and agent identifiers.
-
-**Expected results**
+**Expected Result**
 
 Successful reassignment has a corresponding audit entry. If the evidence exposes route and agent fields, they identify the same R, A and B.
+Evidence: AUD-01, AUD-02.
 
-**Postconditions and cleanup**
+**Actual Result:**
 
-Preserve the outcome evidence and reset the fixture following the execution conventions.
-
-**Execution status:** Not Executed
+**Status:** Not Executed
 
 ### MAN-TC-039
 
 **Audit actor and operation time**
 
-- Related requirements: MAN-BR-004, MAN-DEL-001, MAN-DEL-003.
-- Business rules: BR-04.
-- Category: Audit. Priority: Medium. Decision rule: DT-01.
-- Test data: [MAN-DATA-039](test-data-requirements.md#man-data-039).
-- Preconditions: Provide sanctioned audit access and known M identity and authoritative test clock.
-- Assumptions: Q-004, Q-016. See the central register.
+- **Description / Preconditions:** Use approved audit access and known M identity and authoritative test clock.
+- **Test Data:** [MAN-DATA-039](test-data-requirements.md#man-data-039)
+- **Priority:** Medium
+- **Requirement:** MAN-BR-004, MAN-DEL-001, MAN-DEL-003
 
-- Verification procedures: AUD-01, AUD-02. See the [evidence matrix](audit-email-evidence-matrix.md).
+**Steps to Reproduce**
 
-**Steps**
+1. Capture a timestamp window around one successful move. Inspect actor and event time fields if the audit contract includes them.
 
-1. Verify the preconditions and capture the initial assignment.
-2. Capture a timestamp window around one successful move. Inspect actor and event time fields if the audit contract includes them.
-
-**Expected results**
+**Expected Result**
 
 The audit entry exists. When exposed, actor identifies M and event time aligns with the recorded operation window under the agreed time authority.
+Evidence: AUD-01, AUD-02.
 
-**Postconditions and cleanup**
+**Actual Result:**
 
-Preserve the outcome evidence and reset the fixture following the execution conventions.
-
-**Execution status:** Not Executed
+**Status:** Not Executed
 
 ### MAN-TC-040
 
-**Both agents receive correct confirmations**
+**Verify separate confirmations for both agents**
 
-- Related requirements: MAN-BR-005, MAN-DEL-001, MAN-DEL-004.
-- Business rules: BR-05.
-- Category: Email. Priority: High. Decision rule: DT-01.
-- Test data: [MAN-DATA-040](test-data-requirements.md#man-data-040).
-- Preconditions: Provide separate sinks for A and B with access to email sent evidence or test inboxes.
-- Assumptions: Q-011, Q-016. See the central register.
+- **Description / Preconditions:** Provide separate sinks for A and B with access to email sent evidence or test inboxes.
+- **Test Data:** [MAN-DATA-040](test-data-requirements.md#man-data-040)
+- **Priority:** High
+- **Requirement:** MAN-BR-005, MAN-DEL-001, MAN-DEL-004
 
-- Verification procedures: EML-01, EML-02, EML-05. See the [evidence matrix](audit-email-evidence-matrix.md).
+**Steps to Reproduce**
 
-**Steps**
+1. Submit one successful move.
+2. Check the correlated trigger for each recipient. If test inboxes are available, check receipt separately.
 
-1. Verify the preconditions and capture the initial assignment.
-2. Submit one successful change. Inspect the correlated trigger for each recipient, then inspect the respective delivered test messages if available.
-
-**Expected results**
+**Expected Result**
 
 Both recipients have a confirmation trigger. Check route and reassignment information against the submission where the template exposes those details; report trigger and inbox receipt separately.
+Evidence: EML-01, EML-02, EML-05.
 
-**Postconditions and cleanup**
+**Actual Result:**
 
-Preserve the outcome evidence and reset the fixture following the execution conventions.
-
-**Execution status:** Not Executed
+**Status:** Not Executed
 
 ### MAN-TC-041
 
 **Single success notification cardinality**
 
-- Related requirements: MAN-BR-005, MAN-DEL-001, MAN-DEL-004.
-- Business rules: BR-05.
-- Category: Email. Priority: Medium. Decision rule: DT-01.
-- Test data: [MAN-DATA-041](test-data-requirements.md#man-data-041).
-- Preconditions: Provide cleared A and B test sinks with an agreed observation window.
-- Assumptions: Q-011, Q-013, Q-016. See the central register.
+- **Description / Preconditions:** Provide cleared A and B test sinks with an agreed observation window.
+- **Test Data:** [MAN-DATA-041](test-data-requirements.md#man-data-041)
+- **Priority:** Medium
+- **Requirement:** MAN-BR-005, MAN-DEL-001, MAN-DEL-004
 
-- Verification procedures: EML-01, EML-03, EML-05. See the [evidence matrix](audit-email-evidence-matrix.md).
+**Steps to Reproduce**
 
-**Steps**
+1. Submit exactly once, then count correlated triggers and delivered copies per recipient across the observation window.
 
-1. Verify the preconditions and capture the initial assignment.
-2. Submit exactly once, then count correlated triggers and delivered copies per recipient across the observation window.
-
-**Expected results**
+**Expected Result**
 
 Confirmed: each agent has a trigger. Proposed if the contract requires one confirmation per recipient: no duplicate confirmation for the same operation.
+Evidence: EML-01, EML-03, EML-05.
 
-**Postconditions and cleanup**
+**Actual Result:**
 
-Preserve the outcome evidence and reset the fixture following the execution conventions.
-
-**Execution status:** Not Executed
+**Status:** Not Executed
 
 ### MAN-TC-042
 
 **No misleading success confirmation after rejection**
 
-- Related requirements: MAN-BR-001, MAN-BR-005, MAN-DEL-001, MAN-DEL-004.
-- Business rules: BR-01, BR-05.
-- Category: Email. Priority: High. Decision rule: DT-03.
-- Test data: [MAN-DATA-042](test-data-requirements.md#man-data-042).
-- Preconditions: Campaign is started; provide isolated audit and email evidence sinks.
-- Assumptions: Q-011, Q-016. See the central register.
+- **Description / Preconditions:** Campaign is started; provide isolated audit and email evidence sinks.
+- **Test Data:** [MAN-DATA-042](test-data-requirements.md#man-data-042)
+- **Priority:** High
+- **Requirement:** MAN-BR-001, MAN-BR-005, MAN-DEL-001, MAN-DEL-004
 
-- Verification procedures: AUD-05, EML-04, EML-05. See the [evidence matrix](audit-email-evidence-matrix.md).
+**Steps to Reproduce**
 
-**Steps**
+1. Attempt reassignment once and verify no change. Search for success-labelled audit and email evidence for that attempt.
 
-1. Verify the preconditions and capture the initial assignment.
-2. Attempt reassignment once and verify no change. Search for success-labelled audit and email evidence for that attempt.
-
-**Expected results**
+**Expected Result**
 
 R remains with A. Proposed: no misleading success confirmation. A separate failure or security event may be legitimate and should be recorded independently.
+Evidence: AUD-05, EML-04, EML-05.
 
-**Postconditions and cleanup**
+**Actual Result:**
 
-Preserve the outcome evidence and reset the fixture following the execution conventions.
-
-**Execution status:** Not Executed
+**Status:** Not Executed
 
 ### MAN-TC-043
 
-**Two managers race on one route**
+**Submit competing changes to the same route**
 
-- Related requirements: MAN-BR-004, MAN-BR-006, MAN-DEL-001.
-- Business rules: BR-04, BR-06.
-- Category: Concurrency. Priority: High. Decision rule: DT-10.
-- Test data: [MAN-DATA-043](test-data-requirements.md#man-data-043).
-- Preconditions: M and another authorized manager independently select B and C for R. Both receiving agents are eligible.
-- Assumptions: Q-012, Q-014. See the central register.
+- **Description / Preconditions:** Use separate sessions with two authorized managers. Each sees A as owner of R. One selects eligible agent B and the other selects eligible agent C.
+- **Test Data:** [MAN-DATA-043](test-data-requirements.md#man-data-043)
+- **Priority:** High
+- **Requirement:** MAN-BR-004, MAN-BR-006, MAN-DEL-001
 
-- Verification procedures: AUD-02, AUD-04, AUD-05, EML-01, EML-04, EML-05. See the [evidence matrix](audit-email-evidence-matrix.md).
+**Steps to Reproduce**
 
-**Steps**
+1. Coordinate both submissions while both sessions still show A.
+2. Record both responses, the saved owner, lock and matching audit and email events.
+3. Close both sessions after capture and reset the fixtures.
 
-1. Verify the preconditions and capture the initial assignment.
-2. From separate sessions coordinate both submissions while each still sees A as owner. Capture both outcomes, final owner, lock and correlated side effects.
+**Expected Result**
 
-**Expected results**
+The proposed consistency check expects one effective owner and consistent success evidence. Winner selection and error handling remain open.
+Evidence: AUD-02, AUD-04, AUD-05, EML-01, EML-04, EML-05.
 
-Proposed consistency: no contradictory active owner or success evidence. Winner selection and error handling require confirmation.
+**Actual Result:**
 
-**Postconditions and cleanup**
-
-Close both sessions after capturing final state and correlated evidence. Restore the independent fixtures.
-
-**Execution status:** Not Executed
+**Status:** Not Executed
 
 ### MAN-TC-044
 
-**Simultaneous overlapping routes to one agent**
+**Submit two overlapping routes to one agent**
 
-- Related requirements: MAN-BR-002, MAN-DEL-001.
-- Business rules: BR-02.
-- Category: Concurrency. Priority: High. Decision rule: DT-10.
-- Test data: [MAN-DATA-044](test-data-requirements.md#man-data-044).
-- Preconditions: R and a second route overlap. Separate managers select the same initially available B.
-- Assumptions: Q-012. See the central register.
+- **Description / Preconditions:** R and a second route overlap. Use separate managers to select the same initially available B.
+- **Test Data:** [MAN-DATA-044](test-data-requirements.md#man-data-044)
+- **Priority:** High
+- **Requirement:** MAN-BR-002, MAN-DEL-001
 
-- Verification procedures: AUD-02, AUD-04, EML-01, EML-05. See the [evidence matrix](audit-email-evidence-matrix.md).
+**Steps to Reproduce**
 
-**Steps**
+1. Coordinate both submissions while B appears available.
+2. Read both saved owners and B’s schedule.
+3. Close both sessions after capture and reset the fixtures.
 
-1. Verify the preconditions and capture the initial assignment.
-2. Coordinate both submissions. Inspect both persisted owners and B's schedule.
-
-**Expected results**
+**Expected Result**
 
 Proposed concurrency invariant derived from BR-02: final state does not assign both overlapping routes to B. The order and winning request are open.
+Evidence: AUD-02, AUD-04, EML-01, EML-05.
 
-**Postconditions and cleanup**
+**Actual Result:**
 
-Close both sessions after capturing final state and correlated evidence. Restore the independent fixtures.
-
-**Execution status:** Not Executed
+**Status:** Not Executed
 
 ### MAN-TC-045
 
-**Availability changes after selection**
+**Add a conflict after the receiver is selected**
 
-- Related requirements: MAN-BR-002, MAN-DEL-001.
-- Business rules: BR-02.
-- Category: Concurrency. Priority: High. Decision rule: DT-10.
-- Test data: [MAN-DATA-045](test-data-requirements.md#man-data-045).
-- Preconditions: B has no conflict when selected. A second approved action then assigns B an overlapping active route.
-- Assumptions: Q-012, Q-014. See the central register.
+- **Description / Preconditions:** B has no conflict when selected. A second approved action then assigns B an overlapping active route.
+- **Test Data:** [MAN-DATA-045](test-data-requirements.md#man-data-045)
+- **Priority:** High
+- **Requirement:** MAN-BR-002, MAN-DEL-001
 
-- Verification procedures: AUD-01, AUD-05, EML-01, EML-04. See the [evidence matrix](audit-email-evidence-matrix.md).
+**Steps to Reproduce**
 
-**Steps**
+1. Select B for R.
+2. Create B’s overlapping active assignment before confirming.
+3. Submit the stale selection and check both saved routes.
+4. Close both sessions after capture and reset the fixtures.
 
-1. Verify the preconditions and capture the initial assignment.
-2. Select B for R, introduce the overlap before confirming, submit the stale selection, and inspect both routes.
-
-**Expected results**
+**Expected Result**
 
 Proposed final validation against current availability prevents overlapping assignments. Record whether the stale view is corrected or a separate conflict appears.
+Evidence: AUD-01, AUD-05, EML-01, EML-04.
 
-**Postconditions and cleanup**
+**Actual Result:**
 
-Close both sessions after capturing final state and correlated evidence. Restore the independent fixtures.
-
-**Execution status:** Not Executed
+**Status:** Not Executed
 
 ### MAN-TC-046
 
-**Campaign starts during submission**
+**Submit as the campaign crosses its start time**
 
-- Related requirements: MAN-BR-001, MAN-DEL-001.
-- Business rules: BR-01.
-- Category: Concurrency. Priority: High. Decision rule: DT-10.
-- Test data: [MAN-DATA-046](test-data-requirements.md#man-data-046).
-- Preconditions: Open selection at C−1 second. Use controlled scheduling to make the operation complete after C.
-- Assumptions: Q-001, Q-004, Q-014. See the central register.
+- **Description / Preconditions:** Open selection at C−1 second. Use controlled scheduling to make the operation complete after C.
+- **Test Data:** [MAN-DATA-046](test-data-requirements.md#man-data-046)
+- **Priority:** High
+- **Requirement:** MAN-BR-001, MAN-DEL-001
 
-- Verification procedures: AUD-02, AUD-05, EML-01, EML-04, EML-05. See the [evidence matrix](audit-email-evidence-matrix.md).
+**Steps to Reproduce**
 
-**Steps**
+1. Open the selection one second before campaign start.
+2. Submit while the client still shows eligibility. Record submission, evaluation and completion times where available.
+3. Close both sessions after capture and reset the fixtures.
 
-1. Verify the preconditions and capture the initial assignment.
-2. Submit while eligible in the client view and capture submission, evaluation and completion times where available.
-
-**Expected results**
+**Expected Result**
 
 Diagnostic. Whether the request is eligible depends on the agreed authoritative evaluation point. Any success must comply with that rule.
+Evidence: AUD-02, AUD-05, EML-01, EML-04, EML-05.
 
-**Postconditions and cleanup**
+**Actual Result:**
 
-Close both sessions after capturing final state and correlated evidence. Restore the independent fixtures.
-
-**Execution status:** Not Executed
+**Status:** Not Executed
 
 ### MAN-TC-047
 
-**Duplicate submission of one intent**
+**Submit the same reassignment twice**
 
-- Related requirements: MAN-BR-004, MAN-BR-005, MAN-BR-006, MAN-DEL-001.
-- Business rules: BR-04, BR-05, BR-06.
-- Category: Concurrency. Priority: High. Decision rule: DT-10.
-- Test data: [MAN-DATA-047](test-data-requirements.md#man-data-047).
-- Preconditions: Prepare a fresh eligible change and approved means to resubmit the same intent quickly.
-- Assumptions: Q-012, Q-013, Q-014. See the central register.
+- **Description / Preconditions:** Prepare a fresh eligible change and approved means to resubmit the same intent quickly.
+- **Test Data:** [MAN-DATA-047](test-data-requirements.md#man-data-047)
+- **Priority:** High
+- **Requirement:** MAN-BR-004, MAN-BR-005, MAN-BR-006, MAN-DEL-001
 
-- Verification procedures: AUD-01, AUD-03, EML-01, EML-03, EML-05. See the [evidence matrix](audit-email-evidence-matrix.md).
+**Steps to Reproduce**
 
-**Steps**
+1. Submit the same intent twice in a controlled window.
+2. Compare the saved owner and lock with the audit entries and email triggers.
+3. Close both sessions after capture and reset the fixtures.
 
-1. Verify the preconditions and capture the initial assignment.
-2. Submit the same intent twice in a controlled window. Inspect saved owner, lock, audit entries and mail triggers.
-
-**Expected results**
+**Expected Result**
 
 Proposed consistency: one effective owner and coherent success side effects. Record duplicate handling and whether idempotency is supported.
+Evidence: AUD-01, AUD-03, EML-01, EML-03, EML-05.
 
-**Postconditions and cleanup**
+**Actual Result:**
 
-Close both sessions after capturing final state and correlated evidence. Restore the independent fixtures.
-
-**Execution status:** Not Executed
+**Status:** Not Executed
 
 ### MAN-TC-048
 
-**Audit integration failure**
+**Check reassignment when audit recording is unavailable**
 
-- Related requirements: MAN-BR-004, MAN-BR-006, MAN-DEL-001.
-- Business rules: BR-04, BR-06.
-- Category: Integration. Priority: High. Decision rule: DT-10.
-- Test data: [MAN-DATA-048](test-data-requirements.md#man-data-048).
-- Preconditions: Approved fault setup makes audit recording unavailable without altering other gates.
-- Assumptions: Q-010, Q-014, Q-016. See the central register.
+- **Description / Preconditions:** Approved fault setup makes audit recording unavailable without altering other gates.
+- **Test Data:** [MAN-DATA-048](test-data-requirements.md#man-data-048)
+- **Priority:** High
+- **Requirement:** MAN-BR-004, MAN-BR-006, MAN-DEL-001
 
-- Verification procedures: AUD-01, AUD-06, EML-01, EML-05. See the [evidence matrix](audit-email-evidence-matrix.md).
+**Steps to Reproduce**
 
-**Steps**
+1. Attempt reassignment once. Compare outcome with owner, lock, notification events and audit evidence before and after recovery.
+2. Restore the dependency, capture recovery state and reset the fixture.
 
-1. Verify the preconditions and capture the initial assignment.
-2. Attempt reassignment once. Compare outcome with owner, lock, notification events and audit evidence before and after recovery.
-
-**Expected results**
+**Expected Result**
 
 Diagnostic. A successful reassignment requires an audit entry. Record any success without audit evidence and any partial state without assuming rollback or retries.
+Evidence: AUD-01, AUD-06, EML-01, EML-05.
 
-**Postconditions and cleanup**
+**Actual Result:**
 
-Restore the dependency through approved controls, capture recovery state, then reset the fixture.
-
-**Execution status:** Not Executed
+**Status:** Not Executed
 
 ### MAN-TC-049
 
-**Email integration failure**
+**Check reassignment when one email path fails**
 
-- Related requirements: MAN-BR-005, MAN-BR-006, MAN-DEL-001.
-- Business rules: BR-05, BR-06.
-- Category: Integration. Priority: High. Decision rule: DT-10.
-- Test data: [MAN-DATA-049](test-data-requirements.md#man-data-049).
-- Preconditions: Use an approved notification fault for one recipient with the other sink observable.
-- Assumptions: Q-011, Q-014, Q-016. See the central register.
+- **Description / Preconditions:** Use an approved notification fault for one recipient with the other sink observable.
+- **Test Data:** [MAN-DATA-049](test-data-requirements.md#man-data-049)
+- **Priority:** High
+- **Requirement:** MAN-BR-005, MAN-BR-006, MAN-DEL-001
 
-- Verification procedures: AUD-01, AUD-02, EML-01, EML-02, EML-05, EML-06. See the [evidence matrix](audit-email-evidence-matrix.md).
+**Steps to Reproduce**
 
-**Steps**
+1. Attempt reassignment once. Inspect owner, lock, audit, trigger events and delivery outcomes for both recipients before and after recovery.
+2. Restore the dependency, capture recovery state and reset the fixture.
 
-1. Verify the preconditions and capture the initial assignment.
-2. Attempt reassignment once. Inspect owner, lock, audit, trigger events and delivery outcomes for both recipients before and after recovery.
-
-**Expected results**
+**Expected Result**
 
 Diagnostic. Verify whether triggers for both agents were recorded and distinguish delivery failure. Exact retries, rollback and recovery are pending policy.
+Evidence: AUD-01, AUD-02, EML-01, EML-02, EML-05, EML-06.
 
-**Postconditions and cleanup**
+**Actual Result:**
 
-Restore the dependency through approved controls, capture recovery state, then reset the fixture.
-
-**Execution status:** Not Executed
+**Status:** Not Executed
 
 ### MAN-TC-050
 
-**Manager and mobile assignment views agree**
+**Compare the manager and mobile views after reassignment**
 
-- Related requirements: MAN-BR-002, MAN-BR-003, MAN-BR-006, MAN-DEL-001.
-- Business rules: BR-02, BR-03, BR-06.
-- Category: Integration. Priority: High. Decision rule: DT-01.
-- Test data: [MAN-DATA-050](test-data-requirements.md#man-data-050).
-- Preconditions: Provide authorized manager and two test mobile sessions on the same route.
-- Assumptions: Q-014, Q-016. See the central register.
+- **Description / Preconditions:** Provide authorized manager and two test mobile sessions on the same route.
+- **Test Data:** [MAN-DATA-050](test-data-requirements.md#man-data-050)
+- **Priority:** High
+- **Requirement:** MAN-BR-002, MAN-BR-003, MAN-BR-006, MAN-DEL-001
 
-- Verification procedures: AUD-01, EML-01, EML-02. See the [evidence matrix](audit-email-evidence-matrix.md).
+**Steps to Reproduce**
 
-**Steps**
+1. Submit the eligible A-to-B reassignment.
+2. Refresh using the supported client behavior. Compare the route, owner and schedule in all three views.
 
-1. Verify the preconditions and capture the initial assignment.
-2. Submit eligible A-to-B change, refresh according to supported client behavior, and compare R, effective owner and schedule in each view.
-
-**Expected results**
+**Expected Result**
 
 Proposed downstream consistency: the manager and agent views converge on one effective assignment after the agreed refresh window. Record delays without assuming immediate synchronization.
+Evidence: AUD-01, EML-01, EML-02.
 
-**Postconditions and cleanup**
+**Actual Result:**
 
-Preserve the outcome evidence and reset the fixture following the execution conventions.
-
-**Execution status:** Not Executed
+**Status:** Not Executed

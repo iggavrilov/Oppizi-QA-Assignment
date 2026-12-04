@@ -90,7 +90,7 @@ HTTP 403 responses in the missing-key and invalid-key scenarios are expected neg
 
 ## Part 3 — Manual Testing
 
-Start with the [18-sheet Excel workbook](manual-testing/Oppizi_Manual_Test_Suite.xlsx), then open **Test Cases** and **Test Data Mapping**. The [manual suite](manual-testing/test-suite.md) covers functional, negative, boundary, permission, audit, email, concurrency and integration scenarios. Its [catalogue](manual-testing/test-data-catalogue.md) maps all 50 cases to 50 synthetic datasets.
+Start with the [six-sheet Excel workbook](manual-testing/Oppizi_Manual_Test_Suite.xlsx). Use **Test Cases** for execution and **Test Data** for fixture setup. Keep the detailed variants, decision table and traceability in the linked Markdown documents. The [manual suite](manual-testing/test-suite.md) covers functional, negative, boundary, permission, audit, email, concurrency and integration scenarios. Its [catalogue](manual-testing/test-data-catalogue.md) maps all 50 cases to 50 synthetic datasets.
 
 - [Decision table](manual-testing/reassignment-decision-table.md) and [lock state transitions](manual-testing/route-lock-state-model.md) cover the six confirmed business rules.
 - [Audit guide](manual-testing/audit-verification-guide.md), [email guide](manual-testing/email-verification-guide.md), and [evidence matrix](manual-testing/audit-email-evidence-matrix.md) map 12 verification procedures to cases.

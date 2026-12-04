@@ -82,11 +82,11 @@ The top risks are unsafe ownership, double-booking, authorization bypass, post-s
 
 ## Workbook, traceability and integrity
 
-The workbook adds **Assumptions & Risks** and **Regression Checklist** for 18 worksheets. The original 16 worksheet contents and controls, execution evidence fields, and formulas are preserved. The new sheets match the Markdown source. The regression status dropdown and status formatting are confined to the new checklist. Excel recalculated the original Overview counts, and representative native print previews of the new sheets were visually checked.
+The [workbook](../manual-testing/Oppizi_Manual_Test_Suite.xlsx) now uses six sheets for everyday QA work. Test Cases and Test Data contain the canonical cases and fixture mappings. Audit & Email, Bug Report, Regression, and Assumptions & Risks bring the execution essentials into the workbook. The detailed decision rules, state model, evidence templates and traceability remain in Markdown. The validated v1.0.0 workbook remains available as the historical baseline.
 
 MAN-DEL-001 through MAN-DEL-007 are satisfied for design. The [traceability matrix](../docs/TRACEABILITY_MATRIX.md) preserves the six business rule verification IDs and their Not Executed status. New references resolve to the canonical cases, datasets, requirement IDs, procedures and central assumptions. The operational checklist also links to known architectural requirements where an existing journey motivates a conditional check.
 
-Local checks confirmed that all 12 architecture artifacts, API source, final live API evidence, original test suite and hypothetical sample report were unchanged. Internal links, Git ignore rules, document structure and whitespace checks passed.
+The original review verified the architecture, API source and evidence. The simplified manual suite and hypothetical sample report retain their case and requirement IDs. Internal links, Git ignore rules, document structure and whitespace checks passed.
 
 ## Findings, corrections and execution limits
 
